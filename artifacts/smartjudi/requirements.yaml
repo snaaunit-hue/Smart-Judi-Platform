@@ -1,0 +1,20 @@
+packages:
+  "framer-motion": "For smooth page transitions and micro-interactions"
+  "recharts": "For beautiful data visualization on the dashboard and inheritance charts"
+  "date-fns": "For date formatting and manipulation"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes safely"
+  "zustand": "For lightweight global state management (auth)"
+
+images:
+  - path: "artifacts/smartjudi/public/images/auth-bg.png"
+    description: "Elegant abstract Islamic geometric pattern background in deep navy blue with subtle glowing gold accents, premium luxury feel, soft lighting, 8k resolution"
+    aspect_ratio: "16:9"
+  - path: "artifacts/smartjudi/public/images/hero-logo.png"
+    description: "Minimalist luxury logo of a traditional scale of justice combined with a geometric Islamic star, metallic gold on a transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - The app uses an RTL (Right-to-Left) layout for Arabic text by default.
+  - Assume the backend API is running and accessible via the generated `@workspace/api-client-react` hooks.
+  - Authentication state is managed via Zustand and persists the token in localStorage.

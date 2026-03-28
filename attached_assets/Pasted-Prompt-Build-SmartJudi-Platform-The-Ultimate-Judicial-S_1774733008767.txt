@@ -1,0 +1,35 @@
+Prompt: Build "SmartJudi Platform" - The Ultimate Judicial & Sharia Ecosystem for Yemen
+Objective:
+Develop a high-performance, professional legal and Sharia management platform (منصة القضاء الذكية) using PHP 8.2 and MySQL. The platform must integrate advanced AI capabilities, comprehensive legal databases, and specialized modules for Lawyers, Sharia Secretaries, Trainees, and Citizens.
+1. Core User Roles & Specialized Features (Extracted from smart.xlsx):
+A. Sharia Secretary Module (أمين شرعي):
+Profile Data: Name, License Number, Phone, Governorate, District, Scope of Jurisdiction (نطاق الاختصاص).
+Inheritance Calculator: Accurate calculations based on the Ministry of Justice's "Book of Division" (كتاب القسمة), including debts, wills, and estate inventory.
+Real Estate & Maps: Integration with advanced maps for land plotting, area calculation, and archiving property sales/purchases.
+Accounting System: Specialized accounting for suppliers, property owners, and buyers, linked to exchange rates and gold prices.
+Smart Contracts: Automated templates for Marriage, Divorce, Return (إرجاع), Endowment Waiver (تنازل للأوقاف), and Partnership contracts with spell-check and Ministry-standard formatting.
+B. Lawyer Module (محامي):
+Case Archive: Digital archiving with document scanning, hearing calendar, and smart notifications.
+Multi-Party Support: Handle multiple plaintiffs/defendants and linked citizen sub-accounts for case tracking.
+AI Case Analysis: Analyze cases based on Yemeni legislation, prepare lawsuits, replies, appeals, and challenges (طعون).
+Financial System: Case-specific accounting, lawyer fees tracking, and electronic payment for consultations.
+Public Directory: A searchable directory for citizens to find and contact lawyers/notaries.
+C. Trainee & Citizen Modules:
+Trainees: Training hub with courses, mock trials, and access to the "Manual of Procedures" (دليل الإجراءات).
+Citizens: Direct consultation with lawyers, sub-account linking for case monitoring, and access to public laws/books.
+2. Advanced Tools & AI Integration:
+AI Assistant (RAG): Answers legal and Sharia questions based on Yemeni Laws, Manual of Procedures, Sharia Jurisprudence (الفقه الإسلامي), and Quranic interpretation.
+OCR & Media Tools: Extract text from handwritten or scanned documents (OCR), voice-to-text reading, and multi-language translation.
+Legal Library: Hierarchical database (Category -> Law -> Chapter -> Section -> Article) with a flat version for rapid AI retrieval.
+3. Technical Stack & UI/UX:
+Backend: PHP 8.2 (Pure or Laravel) with MySQL (PDO).
+Frontend: Bootstrap 5 (RTL), modern, professional, and fully responsive.
+Calendars: Full support for Hijri and Gregorian dates.
+Security: JWT/Session Auth, Audit Logs for every action, and local/cloud backup for sensitive documents.
+4. Database & Initial Data (Seeds):
+Tables: Users, Cases, Parties, Laws, Articles, Hearings, Judgments, Sharia Contracts, Real Estate, Accounting, AI Logs, and Training Materials.
+Pre-loaded Data: Yemeni Governorates, Districts, Court Hierarchies, and standard Legal Templates (Marriage, Divorce, Lawsuit forms).
+5. Deliverables:
+Complete source code with documentation.
+install.sql including all schema and seed data.
+config.php for environment and API settings.

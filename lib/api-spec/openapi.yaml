@@ -1,15 +1,40 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SmartJudi Platform API - Judicial & Sharia Ecosystem for Yemen
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: users
+    description: User management
+  - name: cases
+    description: Legal case management
+  - name: hearings
+    description: Hearing schedule management
+  - name: parties
+    description: Case parties management
+  - name: laws
+    description: Legal library
+  - name: contracts
+    description: Smart contract templates
+  - name: inheritance
+    description: Inheritance calculator
+  - name: accounting
+    description: Financial accounting
+  - name: ai
+    description: AI legal assistant
+  - name: real-estate
+    description: Real estate records
+  - name: training
+    description: Training materials
+  - name: governorates
+    description: Yemen governorates and districts
 paths:
   /healthz:
     get:
@@ -24,6 +49,762 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: registerUser
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: loginUser
+      tags: [auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logoutUser
+      tags: [auth]
+      summary: Logout user
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List users
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Users list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListResponse"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    put:
+      operationId: updateUser
+      tags: [users]
+      summary: Update user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserRequest"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /cases:
+    get:
+      operationId: listCases
+      tags: [cases]
+      summary: List cases
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: userId
+          in: query
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cases list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CaseListResponse"
+    post:
+      operationId: createCase
+      tags: [cases]
+      summary: Create a new case
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCaseRequest"
+      responses:
+        "201":
+          description: Created case
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Case"
+
+  /cases/{id}:
+    get:
+      operationId: getCase
+      tags: [cases]
+      summary: Get case by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Case details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Case"
+    put:
+      operationId: updateCase
+      tags: [cases]
+      summary: Update case
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCaseRequest"
+      responses:
+        "200":
+          description: Updated case
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Case"
+
+  /cases/{id}/parties:
+    get:
+      operationId: getCaseParties
+      tags: [parties]
+      summary: Get parties for a case
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Case parties
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Party"
+    post:
+      operationId: addCaseParty
+      tags: [parties]
+      summary: Add a party to a case
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePartyRequest"
+      responses:
+        "201":
+          description: Added party
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Party"
+
+  /cases/{id}/hearings:
+    get:
+      operationId: getCaseHearings
+      tags: [hearings]
+      summary: Get hearings for a case
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Case hearings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hearing"
+    post:
+      operationId: addCaseHearing
+      tags: [hearings]
+      summary: Add a hearing to a case
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateHearingRequest"
+      responses:
+        "201":
+          description: Added hearing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hearing"
+
+  /hearings:
+    get:
+      operationId: listHearings
+      tags: [hearings]
+      summary: List all hearings
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: integer
+        - name: from
+          in: query
+          schema:
+            type: string
+        - name: to
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Hearings list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hearing"
+
+  /laws:
+    get:
+      operationId: listLaws
+      tags: [laws]
+      summary: List laws
+      parameters:
+        - name: categoryId
+          in: query
+          schema:
+            type: integer
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Laws list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LawListResponse"
+
+  /laws/categories:
+    get:
+      operationId: listLawCategories
+      tags: [laws]
+      summary: List law categories
+      responses:
+        "200":
+          description: Law categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LawCategory"
+
+  /laws/{id}:
+    get:
+      operationId: getLaw
+      tags: [laws]
+      summary: Get law by ID with articles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Law with articles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LawDetail"
+
+  /laws/articles/search:
+    get:
+      operationId: searchArticles
+      tags: [laws]
+      summary: Search law articles
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Article"
+
+  /contracts:
+    get:
+      operationId: listContracts
+      tags: [contracts]
+      summary: List contracts
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+        - name: userId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Contracts list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Contract"
+    post:
+      operationId: createContract
+      tags: [contracts]
+      summary: Create a new contract
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContractRequest"
+      responses:
+        "201":
+          description: Created contract
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contract"
+
+  /contracts/templates:
+    get:
+      operationId: listContractTemplates
+      tags: [contracts]
+      summary: List contract templates
+      responses:
+        "200":
+          description: Contract templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContractTemplate"
+
+  /contracts/{id}:
+    get:
+      operationId: getContract
+      tags: [contracts]
+      summary: Get contract by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Contract details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contract"
+
+  /inheritance/calculate:
+    post:
+      operationId: calculateInheritance
+      tags: [inheritance]
+      summary: Calculate inheritance distribution
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InheritanceRequest"
+      responses:
+        "200":
+          description: Inheritance calculation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InheritanceResult"
+
+  /accounting/cases/{caseId}:
+    get:
+      operationId: getCaseAccounting
+      tags: [accounting]
+      summary: Get accounting records for a case
+      parameters:
+        - name: caseId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Accounting records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AccountingRecord"
+    post:
+      operationId: addAccountingRecord
+      tags: [accounting]
+      summary: Add accounting record for a case
+      parameters:
+        - name: caseId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAccountingRequest"
+      responses:
+        "201":
+          description: Added accounting record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountingRecord"
+
+  /ai/query:
+    post:
+      operationId: aiQuery
+      tags: [ai]
+      summary: Query AI legal assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiQueryRequest"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiQueryResponse"
+
+  /ai/history:
+    get:
+      operationId: getAiHistory
+      tags: [ai]
+      summary: Get AI query history
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: AI query history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AiLog"
+
+  /real-estate:
+    get:
+      operationId: listRealEstate
+      tags: [real-estate]
+      summary: List real estate records
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Real estate records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RealEstate"
+    post:
+      operationId: createRealEstate
+      tags: [real-estate]
+      summary: Create real estate record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRealEstateRequest"
+      responses:
+        "201":
+          description: Created real estate record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RealEstate"
+
+  /training/materials:
+    get:
+      operationId: listTrainingMaterials
+      tags: [training]
+      summary: List training materials
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Training materials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TrainingMaterial"
+
+  /governorates:
+    get:
+      operationId: listGovernorates
+      tags: [governorates]
+      summary: List Yemen governorates
+      responses:
+        "200":
+          description: Governorates list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Governorate"
+
+  /governorates/{id}/districts:
+    get:
+      operationId: listDistricts
+      tags: [governorates]
+      summary: List districts for a governorate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Districts list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/District"
+
+  /lawyers/directory:
+    get:
+      operationId: getLawyerDirectory
+      tags: [users]
+      summary: Get public lawyer/notary directory
+      parameters:
+        - name: governorateId
+          in: query
+          schema:
+            type: integer
+        - name: specialization
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lawyer directory
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LawyerProfile"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [users]
+      summary: Get dashboard statistics for current user
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +815,955 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+
+    RegisterRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [lawyer, sharia_secretary, trainee, citizen]
+        phone:
+          type: string
+        licenseNumber:
+          type: string
+        governorateId:
+          type: integer
+        districtId:
+          type: integer
+      required:
+        - fullName
+        - email
+        - password
+        - role
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+      required:
+        - user
+        - token
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [lawyer, sharia_secretary, trainee, citizen, admin]
+        phone:
+          type: string
+        licenseNumber:
+          type: string
+        governorateId:
+          type: integer
+        districtId:
+          type: integer
+        specialization:
+          type: string
+        bio:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - fullName
+        - email
+        - role
+        - isActive
+        - createdAt
+
+    UpdateUserRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+        phone:
+          type: string
+        specialization:
+          type: string
+        bio:
+          type: string
+        governorateId:
+          type: integer
+        districtId:
+          type: integer
+
+    UserListResponse:
+      type: object
+      properties:
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required:
+        - users
+        - total
+        - page
+        - limit
+
+    Case:
+      type: object
+      properties:
+        id:
+          type: integer
+        caseNumber:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        caseType:
+          type: string
+        status:
+          type: string
+          enum: [open, closed, pending, on_hold, appealed]
+        court:
+          type: string
+        courtLevel:
+          type: string
+        lawyerId:
+          type: integer
+        lawyerName:
+          type: string
+        judgmentDate:
+          type: string
+        judgment:
+          type: string
+        filingDate:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        parties:
+          type: array
+          items:
+            $ref: "#/components/schemas/Party"
+        nextHearing:
+          $ref: "#/components/schemas/Hearing"
+      required:
+        - id
+        - caseNumber
+        - title
+        - caseType
+        - status
+        - createdAt
+
+    CreateCaseRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        caseType:
+          type: string
+        court:
+          type: string
+        courtLevel:
+          type: string
+        filingDate:
+          type: string
+      required:
+        - title
+        - caseType
+
+    UpdateCaseRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        court:
+          type: string
+        courtLevel:
+          type: string
+        judgment:
+          type: string
+        judgmentDate:
+          type: string
+
+    CaseListResponse:
+      type: object
+      properties:
+        cases:
+          type: array
+          items:
+            $ref: "#/components/schemas/Case"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required:
+        - cases
+        - total
+        - page
+        - limit
+
+    Party:
+      type: object
+      properties:
+        id:
+          type: integer
+        caseId:
+          type: integer
+        name:
+          type: string
+        role:
+          type: string
+          enum: [plaintiff, defendant, witness, expert, other]
+        nationalId:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        linkedUserId:
+          type: integer
+      required:
+        - id
+        - caseId
+        - name
+        - role
+
+    CreatePartyRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+          enum: [plaintiff, defendant, witness, expert, other]
+        nationalId:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        linkedUserId:
+          type: integer
+      required:
+        - name
+        - role
+
+    Hearing:
+      type: object
+      properties:
+        id:
+          type: integer
+        caseId:
+          type: integer
+        caseTitle:
+          type: string
+        scheduledDate:
+          type: string
+        scheduledDateHijri:
+          type: string
+        location:
+          type: string
+        status:
+          type: string
+          enum: [scheduled, completed, postponed, cancelled]
+        notes:
+          type: string
+        outcome:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - caseId
+        - scheduledDate
+        - status
+
+    CreateHearingRequest:
+      type: object
+      properties:
+        scheduledDate:
+          type: string
+        scheduledDateHijri:
+          type: string
+        location:
+          type: string
+        notes:
+          type: string
+      required:
+        - scheduledDate
+
+    LawCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        description:
+          type: string
+        lawCount:
+          type: integer
+      required:
+        - id
+        - nameAr
+
+    Law:
+      type: object
+      properties:
+        id:
+          type: integer
+        categoryId:
+          type: integer
+        categoryName:
+          type: string
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        lawNumber:
+          type: string
+        year:
+          type: integer
+        description:
+          type: string
+        articleCount:
+          type: integer
+        isActive:
+          type: boolean
+      required:
+        - id
+        - nameAr
+        - isActive
+
+    LawDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        categoryId:
+          type: integer
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        lawNumber:
+          type: string
+        year:
+          type: integer
+        description:
+          type: string
+        chapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/Chapter"
+      required:
+        - id
+        - nameAr
+
+    Chapter:
+      type: object
+      properties:
+        id:
+          type: integer
+        lawId:
+          type: integer
+        titleAr:
+          type: string
+        chapterNumber:
+          type: integer
+        sections:
+          type: array
+          items:
+            $ref: "#/components/schemas/Section"
+      required:
+        - id
+        - lawId
+        - titleAr
+
+    Section:
+      type: object
+      properties:
+        id:
+          type: integer
+        chapterId:
+          type: integer
+        titleAr:
+          type: string
+        sectionNumber:
+          type: integer
+        articles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Article"
+      required:
+        - id
+        - chapterId
+        - titleAr
+
+    Article:
+      type: object
+      properties:
+        id:
+          type: integer
+        lawId:
+          type: integer
+        lawName:
+          type: string
+        sectionId:
+          type: integer
+        articleNumber:
+          type: string
+        contentAr:
+          type: string
+        contentEn:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - lawId
+        - articleNumber
+        - contentAr
+
+    LawListResponse:
+      type: object
+      properties:
+        laws:
+          type: array
+          items:
+            $ref: "#/components/schemas/Law"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required:
+        - laws
+        - total
+        - page
+        - limit
+
+    ContractTemplate:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [marriage, divorce, return, endowment_waiver, partnership, sale, rental]
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        templateContent:
+          type: string
+        fields:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - type
+        - nameAr
+        - templateContent
+
+    Contract:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        templateId:
+          type: integer
+        type:
+          type: string
+        titleAr:
+          type: string
+        content:
+          type: string
+        status:
+          type: string
+          enum: [draft, active, completed, cancelled]
+        parties:
+          type: string
+        contractDate:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - titleAr
+        - status
+        - createdAt
+
+    CreateContractRequest:
+      type: object
+      properties:
+        templateId:
+          type: integer
+        type:
+          type: string
+        titleAr:
+          type: string
+        content:
+          type: string
+        parties:
+          type: string
+        contractDate:
+          type: string
+      required:
+        - type
+        - titleAr
+        - content
+
+    InheritanceRequest:
+      type: object
+      properties:
+        estateValue:
+          type: number
+        debts:
+          type: number
+        funeralExpenses:
+          type: number
+        willAmount:
+          type: number
+        heirs:
+          type: array
+          items:
+            $ref: "#/components/schemas/Heir"
+      required:
+        - estateValue
+        - heirs
+
+    Heir:
+      type: object
+      properties:
+        relationship:
+          type: string
+          enum: [husband, wife, son, daughter, father, mother, grandfather, grandmother, brother, sister, half_brother_paternal, half_sister_paternal, half_brother_maternal, half_sister_maternal, paternal_uncle, paternal_uncle_son]
+        count:
+          type: integer
+        gender:
+          type: string
+          enum: [male, female]
+      required:
+        - relationship
+        - count
+
+    InheritanceResult:
+      type: object
+      properties:
+        netEstate:
+          type: number
+        totalShares:
+          type: integer
+        distributions:
+          type: array
+          items:
+            $ref: "#/components/schemas/InheritanceShare"
+        summary:
+          type: string
+      required:
+        - netEstate
+        - distributions
+
+    InheritanceShare:
+      type: object
+      properties:
+        relationship:
+          type: string
+        count:
+          type: integer
+        fractionText:
+          type: string
+        sharePercentage:
+          type: number
+        totalAmount:
+          type: number
+        amountPerPerson:
+          type: number
+        basis:
+          type: string
+      required:
+        - relationship
+        - count
+        - sharePercentage
+        - totalAmount
+
+    AccountingRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        caseId:
+          type: integer
+        type:
+          type: string
+          enum: [fee, expense, payment, refund]
+        amount:
+          type: number
+        currency:
+          type: string
+        description:
+          type: string
+        recordDate:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - caseId
+        - type
+        - amount
+        - description
+        - createdAt
+
+    CreateAccountingRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [fee, expense, payment, refund]
+        amount:
+          type: number
+        currency:
+          type: string
+        description:
+          type: string
+        recordDate:
+          type: string
+      required:
+        - type
+        - amount
+        - description
+
+    AiQueryRequest:
+      type: object
+      properties:
+        question:
+          type: string
+        context:
+          type: string
+        queryType:
+          type: string
+          enum: [legal, sharia, procedure, general]
+      required:
+        - question
+
+    AiQueryResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiSource"
+        queryId:
+          type: integer
+      required:
+        - answer
+
+    AiSource:
+      type: object
+      properties:
+        type:
+          type: string
+        reference:
+          type: string
+        excerpt:
+          type: string
+      required:
+        - type
+        - reference
+
+    AiLog:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        question:
+          type: string
+        answer:
+          type: string
+        queryType:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - question
+        - answer
+        - createdAt
+
+    RealEstate:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        propertyTitle:
+          type: string
+        propertyType:
+          type: string
+          enum: [land, building, apartment, shop, farm]
+        location:
+          type: string
+        governorateId:
+          type: integer
+        districtId:
+          type: integer
+        area:
+          type: number
+        areaUnit:
+          type: string
+        registrationNumber:
+          type: string
+        ownerName:
+          type: string
+        transactionType:
+          type: string
+          enum: [sale, purchase, endowment, inheritance]
+        transactionDate:
+          type: string
+        price:
+          type: number
+        notes:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - propertyTitle
+        - propertyType
+        - location
+        - createdAt
+
+    CreateRealEstateRequest:
+      type: object
+      properties:
+        propertyTitle:
+          type: string
+        propertyType:
+          type: string
+          enum: [land, building, apartment, shop, farm]
+        location:
+          type: string
+        governorateId:
+          type: integer
+        districtId:
+          type: integer
+        area:
+          type: number
+        areaUnit:
+          type: string
+        registrationNumber:
+          type: string
+        ownerName:
+          type: string
+        transactionType:
+          type: string
+          enum: [sale, purchase, endowment, inheritance]
+        transactionDate:
+          type: string
+        price:
+          type: number
+        notes:
+          type: string
+      required:
+        - propertyTitle
+        - propertyType
+        - location
+
+    TrainingMaterial:
+      type: object
+      properties:
+        id:
+          type: integer
+        titleAr:
+          type: string
+        titleEn:
+          type: string
+        category:
+          type: string
+        contentType:
+          type: string
+          enum: [article, video, exercise, mock_trial]
+        content:
+          type: string
+        durationMinutes:
+          type: integer
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        createdAt:
+          type: string
+      required:
+        - id
+        - titleAr
+        - category
+        - contentType
+        - createdAt
+
+    Governorate:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        code:
+          type: string
+      required:
+        - id
+        - nameAr
+
+    District:
+      type: object
+      properties:
+        id:
+          type: integer
+        governorateId:
+          type: integer
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+      required:
+        - id
+        - governorateId
+        - nameAr
+
+    LawyerProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        role:
+          type: string
+        licenseNumber:
+          type: string
+        phone:
+          type: string
+        specialization:
+          type: string
+        bio:
+          type: string
+        governorateName:
+          type: string
+        districtName:
+          type: string
+        caseCount:
+          type: integer
+      required:
+        - id
+        - fullName
+        - role
+
+    DashboardStats:
+      type: object
+      properties:
+        totalCases:
+          type: integer
+        activeCases:
+          type: integer
+        upcomingHearings:
+          type: integer
+        totalContracts:
+          type: integer
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+      required:
+        - totalCases
+        - activeCases
+        - upcomingHearings
+        - totalContracts
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        description:
+          type: string
+        timestamp:
+          type: string
+      required:
+        - id
+        - type
+        - description
+        - timestamp

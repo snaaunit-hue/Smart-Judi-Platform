@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SmartJudi Platform"
+version = "1.0.0"
+id = "artifacts/smartjudi"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22560
+
+[services.development]
+run = "pnpm --filter @workspace/smartjudi run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/smartjudi", "run", "build" ]
+publicDir = "artifacts/smartjudi/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22560"
+BASE_PATH = "/"
